@@ -21,37 +21,57 @@
       "name": "reddit",
       "repo": "MorpheApp/morphe-patches",
       "branch": "main",
-      "apkmirror_path": "redditinc/reddit",
+      "apkmirror_path": "reddit/reddit",
       "display_name": "Reddit"
     },
-    "com.sofascore.results": {
-      "name": "sofascore",
-      "repo": "heval99/Heval-Morphe-Patches",
+    "com.instagram.android": {
+      "name": "instagram",
+      "repo": "crimera/piko",
       "branch": "main",
-      "apkmirror_path": "sofascore/soccer-scores-and-sports-livescore-sofascore",
-      "display_name": "Sofascore"
+      "apkmirror_path": "instagram/instagram-instagram",
+      "display_name": "Instagram"
     },
-    "tv.twitch.android.app": {
-      "name": "twitch",
-      "repo": "jordanwoodson/lurk-morphe-patches",
+    "com.twitter.android": {
+      "name": "twitter",
+      "repo": "crimera/piko",
       "branch": "main",
-      "apkmirror_path": "twitch-interactive-inc/twitch-live-streaming",
-      "display_name": "Twitch"
+      "apkmirror_path": "x-corp/x",
+      "display_name": "Twitter"
     },
-    "com.kevinforeman.nzb360": {
-      "name": "nzb360",
-      "repo": "rushiranpise/morphe-patches",
+    "com.zhiliaoapp.musically": {
+      "name": "tiktok",
+      "repo": "SysAdminDoc/hushfeed",
       "branch": "main",
-      "apkmirror_path": "kevin-foreman/nzb360",
-      "pin_patch_tag": "v1.18.3",
-      "display_name": "NZB360"
+      "apkmirror_path": "tiktok-pte-ltd/tik-tok-including-musical-ly",
+      "display_name": "TikTok"
     },
-    "com.flightradar24free": {
-      "name": "flightradar24",
-      "repo": "rushiranpise/morphe-patches",
+    "com.lemon.lvoverseas": {
+      "name": "capcut",
+      "repo": "durgesh0505/chiggi_morphe_patches",
       "branch": "main",
-      "apkmirror_path": "flightradar24-ab/flightradar24-flight-tracker-2",
-      "display_name": "Flightradar24"
+      "apkmirror_path": "bytedance-pte-ltd/capcut",
+      "display_name": "CapCut"
+    },
+    "dk.tacit.android.foldersync.lite": {
+      "name": "foldersync",
+      "repo": "arandomhooman/hoomans-morphe-patches",
+      "branch": "main",
+      "apkmirror_path": "tacit-dynamics/foldersync",
+      "display_name": "FolderSync"
+    },
+    "com.Relmtech.Remote": {
+      "name": "unified-remote",
+      "repo": "mwbra130/Retro-Bowl-College",
+      "branch": "main",
+      "apkmirror_path": "unified-intents/unified-remote",
+      "display_name": "Unified Remote"
+    },
+    "pl.solidexplorer2": {
+      "name": "solid-explorer",
+      "repo": "BholeyKaBhakt/android-patches-xtra",
+      "branch": "main",
+      "apkmirror_path": "neatbytes/solid-explorer-file-manager",
+      "display_name": "Solid Explorer"
     }
   },
   "cli": {
