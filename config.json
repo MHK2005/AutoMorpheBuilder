@@ -3,14 +3,14 @@
   "auto_update_urls": true,
   "telegram_changelog": "full",
   "patch_repos": {
-    "com.google.android.youtube": {
+    "app.morphe.android.youtube": {
       "name": "youtube",
       "repo": "MorpheApp/morphe-patches",
       "branch": "main",
       "apkmirror_path": "google-inc/youtube",
       "display_name": "YouTube"
     },
-    "com.google.android.apps.youtube.music": {
+    "app.morphe.android.apps.youtube.music": {
       "name": "ytmusic",
       "repo": "MorpheApp/morphe-patches",
       "branch": "main",
