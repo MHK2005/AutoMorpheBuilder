@@ -1,0 +1,98 @@
+name: Generate obtainium_config.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - config.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build obtainium_config.json from config.json
+        run: |
+          python3 - <<'EOF'
+          import json, os
+
+          with open("config.json", "r", encoding="utf-8") as f:
+              cfg = json.load(f)
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          owner = repo.split("/")[0]
+          repo_url = f"https://github.com/{repo}"
+
+          # Override stock package IDs with the actual installed GmsCore-patched IDs
+          id_overrides = {
+              "com.google.android.youtube": "app.morphe.android.youtube",
+              "com.google.android.apps.youtube.music": "app.morphe.android.apps.youtube.music",
+          }
+
+          apps = []
+          for pkg, info in cfg.get("patch_repos", {}).items():
+              slug = info["name"]
+              display = info.get("display_name", slug)
+              app_id = id_overrides.get(pkg, pkg)
+
+              additional = json.dumps({
+                  "includePrereleases": False,
+                  "fallbackToOlderReleases": True,
+                  "filterReleaseTitlesByRegEx": f"^{slug}-",
+                  "invertReleaseTitlesFilter": False,
+                  "filterReleaseNotesByRegEx": "",
+                  "invertReleaseNotesFilter": False,
+                  "verifyLatestTag": False,
+                  "sortMethodChoice": "date",
+                  "useLatestAssetDateAsReleaseDate": False,
+                  "releaseTitleAsVersion": False,
+                  "trackOnly": False,
+                  "versionExtractionRegEx": "",
+                  "matchGroupToUse": "",
+                  "versionDetection": True,
+                  "releaseDateAsVersion": False,
+                  "useVersionCodeAsOSVersion": False,
+                  "apkFilterRegEx": r"\.apk$",
+                  "invertAPKFilter": False,
+                  "autoApkFilterByArch": True,
+                  "appName": "",
+                  "appAuthor": "",
+                  "shizukuPretendToBeGooglePlay": False,
+                  "allowInsecure": False,
+                  "exemptFromBackgroundUpdates": False,
+                  "skipUpdateNotifications": False,
+                  "about": "",
+                  "refreshBeforeDownload": False,
+                  "includeZips": False,
+                  "zippedApkFilterRegEx": ""
+              }, separators=(",", ":"))
+
+              apps.append({
+                  "id": app_id,
+                  "url": repo_url,
+                  "author": owner,
+                  "name": display,
+                  "additionalSettings": additional
+              })
+
+          with open("obtainium_config.json", "w", encoding="utf-8") as f:
+              json.dump({"apps": apps}, f, indent=4)
+              f.write("\n")
+          EOF
+
+      - name: Commit obtainium_config.json if changed
+        run: |
+          if git diff --quiet obtainium_config.json && ! git ls-files --others --exclude-standard | grep -q '^obtainium_config.json$'; then
+            echo "obtainium_config.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add obtainium_config.json
+          git commit -m "chore: update obtainium_config.json"
+          git push
