@@ -31,6 +31,13 @@
       "apkmirror_path": "instagram/instagram-instagram",
       "display_name": "Instagram"
     },
+    "com.twitter.android": {
+      "name": "x",
+      "repo": "crimera/piko",
+      "branch": "main",
+      "apkmirror_path": "x-corp/x",
+      "display_name": "X"
+    },
     "com.zhiliaoapp.musically": {
       "name": "tiktok",
       "repo": "SysAdminDoc/hushfeed",
