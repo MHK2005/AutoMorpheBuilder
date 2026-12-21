@@ -2,55 +2,34 @@
 'use strict';
 
 /**
- * generate-readme-tables.js — pure logic for the README table generator.
+ * generate-readme-tables.js — pure logic for the README table & bulk-import generator.
  *
- * Generates the Releases & Obtainium table from `config.json patch_repos`.
- *
- * The Obtainium "Add to" column reproduces the exact deep-link structure
- * hardcoded in README.md historically (verify against the 8 existing
- * entries; the byte-for-byte test in `__tests__/generate-readme-tables.test.js`
- * pins the encoding so a future refactor cannot silently change it).
- *
- * URL construction (matches the existing hardcoded links):
- *   const settings = { ...27 fields, only `filterReleaseTitlesByRegEx`
- *                       varies per app... };
- *   const settingsStr = JSON.stringify(settings);     // (1) escaped quotes
- *   const outer = { id, url, author, name, preferredApkIndex: 0,
- *                   additionalSettings: settingsStr };
- *   const outerStr = JSON.stringify(outer);             // (2) escaped quotes
- *   const encoded = encodeURIComponent(outerStr);
- *   const url = `https://apps.obtainium.imranr.dev/redirect?r=` +
- *               `obtainium://app/${encoded}`;
- *
- * `obtainium://app/` is intentionally NOT URL-encoded — matches the
- * historical scheme byte-for-byte (the `r=` query parameter starts with
- * the literal scheme prefix; only the JSON payload after it is encoded).
- *
- * The display name falls back to a capitalised `name` when the
- * per-app entry doesn't set `display_name`, so adding a new app is
- * a one-edit affair (no hard-fail if the pretty name isn't picked).
- *
- * Pure logic only — no I/O. `scripts/generate-readme-tables.js` is the
- * CLI wrapper that reads config.json + README.md and writes back.
+ * Generates:
+ *   1. The Releases & Obtainium table from `config.json patch_repos`
+ *   2. The Bulk Import badge + <details> fallback block from `config.json patch_repos`
  */
 
-const REPO = 'nxn94/AutoMorpheBuilder';
+const REPO = 'MHK2005/AutoMorpheBuilder';
 const REPO_AUTHOR = REPO.split('/')[0];
 const OBTAINIUM_BADGE_IMG =
   'https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png';
+const OBTAINIUM_JSON_RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/obtainium_config.json`;
 
-/**
- * Naive capitalisation fallback for apps that omit `display_name`.
- * 'nzb360' -> 'Nzb360', 'youtube' -> 'Youtube'. The intent is "renders
- * a less-ugly default until someone sets a display_name" — not "is a
- * proper title-caser", which is why this is intentionally dumb.
- */
+// Map stock package IDs to the installed GmsCore-patched IDs so Obtainium recognizes them.
+const PACKAGE_ID_OVERRIDES = {
+  'com.google.android.youtube': 'app.morphe.android.youtube',
+  'com.google.android.apps.youtube.music': 'app.morphe.android.apps.youtube.music',
+};
+
+function resolvePackageId(packageId) {
+  return PACKAGE_ID_OVERRIDES[packageId] || packageId;
+}
+
 function capitalizeFirst(str) {
   if (typeof str !== 'string' || str.length === 0) return '';
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-/** Resolve the display name for one patch_repos entry. */
 function displayNameFor(entry) {
   if (typeof entry.display_name === 'string' && entry.display_name.length > 0) {
     return entry.display_name;
@@ -58,13 +37,8 @@ function displayNameFor(entry) {
   return capitalizeFirst(entry.name);
 }
 
-/**
- * Build the 27-field additionalSettings object. Only
- * `filterReleaseTitlesByRegEx` varies per app; every other field is
- * the same constant block (matches the historical hardcoded links
- * byte-for-byte — verified by the golden-fixture test).
- */
-function buildAdditionalSettings(name) {
+function buildAdditionalSettings(name, options = {}) {
+  const apkFilterRegEx = options.apkFilterRegEx ?? '';
   return {
     includePrereleases: false,
     fallbackToOlderReleases: true,
@@ -80,7 +54,7 @@ function buildAdditionalSettings(name) {
     versionDetection: true,
     releaseDateAsVersion: false,
     useVersionCodeAsOSVersion: false,
-    apkFilterRegEx: '',
+    apkFilterRegEx,
     invertAPKFilter: false,
     autoApkFilterByArch: true,
     appName: '',
@@ -96,28 +70,35 @@ function buildAdditionalSettings(name) {
   };
 }
 
-/**
- * Build the Obtainium deep-link for one app.
- * Returns the FULL URL ready to drop into an `<a href="...">`.
- */
-function obtainiumUrlFor(packageId, name, displayName, repository = REPO) {
-  const settings = buildAdditionalSettings(name);
-  const settingsStr = JSON.stringify(settings);
+function obtainiumAppObject(packageId, entry, repository = REPO, options = {}) {
+  const resolvedId = resolvePackageId(packageId);
+  const displayName = displayNameFor(entry);
+  const settings = buildAdditionalSettings(entry.name, options);
   const outer = {
-    id: packageId,
-    url: `https://github.com/${repository}/releases`,
+    id: resolvedId,
+    url: options.includeReleasesPath === false
+      ? `https://github.com/${repository}`
+      : `https://github.com/${repository}/releases`,
     author: repository.split('/')[0],
     name: displayName,
-    preferredApkIndex: 0,
-    additionalSettings: settingsStr,
+    additionalSettings: JSON.stringify(settings),
   };
-  const outerStr = JSON.stringify(outer);
-  const encoded = encodeURIComponent(outerStr);
+  if (options.includePreferredApkIndex !== false) {
+    outer.preferredApkIndex = 0;
+  }
+  return outer;
+}
+
+function obtainiumUrlFor(packageId, name, displayName, repository = REPO) {
+  const outer = obtainiumAppObject(packageId, { name, display_name: displayName }, repository, {
+    includeReleasesPath: true,
+    includePreferredApkIndex: true,
+    apkFilterRegEx: '',
+  });
+  const encoded = encodeURIComponent(JSON.stringify(outer));
   return `https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/${encoded}`;
 }
 
-
-/** Format one row of the Obtainium table. */
 function obtainiumRow(packageId, entry, repository) {
   const displayName = displayNameFor(entry);
   const url = obtainiumUrlFor(packageId, entry.name, displayName, repository);
@@ -125,41 +106,72 @@ function obtainiumRow(packageId, entry, repository) {
   return `| ${displayName} | \`^${entry.name}\` | ${linkHtml} |`;
 }
 
-
-/**
- * Build the full "Releases & Obtainium" markdown block.
- */
-function buildObtainiumTable(config, repository) {
-  const appIds = Object.keys(config.patch_repos || {});
+function buildObtainiumTable(config, repository = REPO) {
+  const patchRepos = config.patch_repos || {};
+  const appIds = Object.keys(patchRepos);
   const header = '| App | Release Tag Filter | Add to Obtainium |';
   const separator = '|-----|--------------------|------------------|';
-  const body = appIds.map((id) => obtainiumRow(id, config.patch_repos[id], repository));
+  const body = appIds.map((id) => obtainiumRow(id, patchRepos[id], repository));
   return [header, separator, ...body].join('\n');
+}
+
+function buildObtainiumBulkUrl(config, repository = REPO) {
+  const patchRepos = config.patch_repos || {};
+  const apps = Object.keys(patchRepos).map((id) =>
+    obtainiumAppObject(id, patchRepos[id], repository, {
+      includeReleasesPath: false,
+      includePreferredApkIndex: false,
+      apkFilterRegEx: '\\.apk$',
+    }),
+  );
+  const encoded = encodeURIComponent(JSON.stringify(apps));
+  return `https://apps.obtainium.imranr.dev/redirect?r=obtainium://apps/${encoded}`;
+}
+
+function buildObtainiumBulkBlock(config, repository = REPO) {
+  const bulkUrl = buildObtainiumBulkUrl(config, repository);
+  const jsonUrl = `https://raw.githubusercontent.com/${repository}/main/obtainium_config.json`;
+  return [
+    `<a href="${bulkUrl}"><img src="${OBTAINIUM_BADGE_IMG}" alt="Add to Obtainium" height="100"></a>`,
+    '',
+    '<details>',
+    '<summary>If the button does not work (Manual Import)</summary><br>',
+    '',
+    '<ol>',
+    `<li>Download the <a href="${jsonUrl}">JSON configuration file</a>.</li>`,
+    '<li>Open Obtainium, then go to Settings → <strong>Import/Export</strong>.</li>',
+    '<li>Tap <strong>Obtainium Import</strong> and select the downloaded JSON file.</li>',
+    '</ol>',
+    '</details>',
+  ].join('\n');
 }
 
 /* ------------------------------------------------------------------ */
 /* Marker-based splice into README.md                                  */
 /* ------------------------------------------------------------------ */
 
-
 const MARKER_OBTAINIUM_BEGIN = '<!-- BEGIN AUTOGENERATED: obtainium-table -->';
 const MARKER_OBTAINIUM_END = '<!-- END AUTOGENERATED: obtainium-table -->';
 
-/** Replace the generated table, failing if the marker pair is missing. */
-function spliceObtainiumTable(readmeText, obtainiumTable) {
-  const block = new RegExp(`${MARKER_OBTAINIUM_BEGIN}[\\s\\S]*?${MARKER_OBTAINIUM_END}`);
+const MARKER_BULK_BEGIN = '<!-- BEGIN AUTOGENERATED: obtainium-bulk -->';
+const MARKER_BULK_END = '<!-- END AUTOGENERATED: obtainium-bulk -->';
+
+function spliceBetweenMarkers(readmeText, beginMarker, endMarker, content) {
+  const block = new RegExp(`${beginMarker}[\\s\\S]*?${endMarker}`);
   if (!block.test(readmeText)) {
-    throw new Error(
-      `README is missing marker pair:\n  ${MARKER_OBTAINIUM_BEGIN}\n  ${MARKER_OBTAINIUM_END}`,
-    );
+    throw new Error(`README is missing marker pair:\n  ${beginMarker}\n  ${endMarker}`);
   }
-  return readmeText.replace(block, () => `${MARKER_OBTAINIUM_BEGIN}\n${obtainiumTable}\n${MARKER_OBTAINIUM_END}`);
+  return readmeText.replace(block, () => `${beginMarker}\n${content}\n${endMarker}`);
 }
 
-/**
- * Build a textual diff for --check mode. Lightweight line-by-line diff
- * — sufficient for human review without bringing in a diff library.
- */
+function spliceObtainiumTable(readmeText, obtainiumTable) {
+  return spliceBetweenMarkers(readmeText, MARKER_OBTAINIUM_BEGIN, MARKER_OBTAINIUM_END, obtainiumTable);
+}
+
+function spliceObtainiumBulk(readmeText, bulkBlock) {
+  return spliceBetweenMarkers(readmeText, MARKER_BULK_BEGIN, MARKER_BULK_END, bulkBlock);
+}
+
 function lineDiff(expected, actual) {
   const e = expected.split('\n');
   const a = actual.split('\n');
@@ -182,20 +194,27 @@ function lineDiff(expected, actual) {
 }
 
 module.exports = {
-  // Pure logic — exported for tests.
   capitalizeFirst,
+  resolvePackageId,
   displayNameFor,
   buildAdditionalSettings,
+  obtainiumAppObject,
   obtainiumUrlFor,
   obtainiumRow,
   buildObtainiumTable,
+  buildObtainiumBulkUrl,
+  buildObtainiumBulkBlock,
+  spliceBetweenMarkers,
   spliceObtainiumTable,
+  spliceObtainiumBulk,
   lineDiff,
-  // Constants — exported so the CLI wrapper and tests share the same strings.
-
   MARKER_OBTAINIUM_BEGIN,
   MARKER_OBTAINIUM_END,
+  MARKER_BULK_BEGIN,
+  MARKER_BULK_END,
   REPO,
   REPO_AUTHOR,
   OBTAINIUM_BADGE_IMG,
+  OBTAINIUM_JSON_RAW_URL,
+  PACKAGE_ID_OVERRIDES,
 };
