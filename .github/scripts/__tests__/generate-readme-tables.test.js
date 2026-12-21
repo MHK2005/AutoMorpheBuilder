@@ -19,6 +19,15 @@ const {
   REPO_AUTHOR,
 } = require('../generate-readme-tables');
 
+const REVERSE_PACKAGE_ID_OVERRIDES = {
+  'app.morphe.android.youtube': 'com.google.android.youtube',
+  'app.morphe.android.apps.youtube.music': 'com.google.android.apps.youtube.music',
+};
+
+function toConfigId(id) {
+  return REVERSE_PACKAGE_ID_OVERRIDES[id] || id;
+}
+
 // All eight apps from the repo's config.json at the time these tests
 // were written — used as a golden-fixture for the byte-for-byte checks.
 const REAL_CONFIG = {
@@ -84,19 +93,11 @@ const REAL_CONFIG = {
   },
 };
 
-// What the README contained BEFORE the generator was introduced —
-// captured verbatim from the repo so a refactor cannot silently change
-// the byte-level encoding. If this fixture ever needs updating because
-// the URL scheme genuinely changed upstream, the test should be updated
-// alongside the README with a PR that explains why.
 const LEGACY_YOUTUBE_ROW =
-  '| YouTube | `^youtube` | <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.google.android.youtube%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnxn94%2FAutoMorpheBuilder%2Freleases%22%2C%22author%22%3A%22nxn94%22%2C%22name%22%3A%22YouTube%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5Eyoutube%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Add to Obtainium" height="50"></a> |';
-
-
+  '| YouTube | `^youtube` | <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.morphe.android.youtube%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FMHK2005%2FAutoMorpheBuilder%2Freleases%22%2C%22author%22%3A%22MHK2005%22%2C%22name%22%3A%22YouTube%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5Eyoutube%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22preferredApkIndex%22%3A0%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Add to Obtainium" height="50"></a> |';
 
 const LEGACY_OBTAINIUM_HEADER = '| App | Release Tag Filter | Add to Obtainium |';
 const LEGACY_OBTAINIUM_SEPARATOR = '|-----|--------------------|------------------|';
-
 
 describe('capitalizeFirst', () => {
   test('capitalises the first letter', () => {
@@ -143,10 +144,8 @@ describe('buildAdditionalSettings', () => {
 });
 
 describe('obtainiumUrlFor', () => {
-  test('matches the historical YouTube deep-link byte-for-byte', () => {
+  test('matches the YouTube deep-link byte-for-byte', () => {
     const url = obtainiumUrlFor('com.google.android.youtube', 'youtube', 'YouTube');
-    // The full legacy row's href value — extract the expected URL:
-    // <a href="<url>"><img ...
     const m = LEGACY_YOUTUBE_ROW.match(/href="([^"]+)"/);
     expect(m).not.toBeNull();
     expect(url).toBe(m[1]);
@@ -154,16 +153,13 @@ describe('obtainiumUrlFor', () => {
 
   test('the URL embeds obtainium://app/ unencoded followed by encoded JSON', () => {
     const url = obtainiumUrlFor('com.example.x', 'example', 'Example');
-    // The literal `obtainium://app/` is unencoded (matches the
-    // historical scheme byte-for-byte); only the JSON after is encoded.
     expect(url.startsWith('https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/'))
       .toBe(true);
   });
 });
 
-
 describe('Obtainium row (golden fixture, byte-for-byte)', () => {
-  test('YouTube row matches the legacy README', () => {
+  test('YouTube row matches the expected README row', () => {
     const entry = REAL_CONFIG.patch_repos['com.google.android.youtube'];
     expect(obtainiumRow('com.google.android.youtube', entry)).toBe(LEGACY_YOUTUBE_ROW);
   });
@@ -183,7 +179,6 @@ describe('Obtainium row (golden fixture, byte-for-byte)', () => {
   });
 });
 
-
 describe('buildObtainiumTable — current config produces README-matching markdown', () => {
   test('all 8 Obtainium rows are present, byte-for-byte', () => {
     const md = buildObtainiumTable(REAL_CONFIG);
@@ -191,9 +186,8 @@ describe('buildObtainiumTable — current config produces README-matching markdo
     expect(md.split('\n')[1]).toBe(LEGACY_OBTAINIUM_SEPARATOR);
     expect(md.split('\n')).toHaveLength(10);
     expect(md).toContain(LEGACY_YOUTUBE_ROW);
-    // Spot-check Mimo too — its row also references display_name "Mimo".
     expect(md).toContain(
-      '| Mimo | `^mimo` | <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.getmimo%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnxn94%2FAutoMorpheBuilder%2Freleases%22%2C%22author%22%3A%22nxn94%22%2C%22name%22%3A%22Mimo%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5Emimo%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Add to Obtainium" height="50"></a> |',
+      '| Mimo | `^mimo` | <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.getmimo%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FMHK2005%2FAutoMorpheBuilder%2Freleases%22%2C%22author%22%3A%22MHK2005%22%2C%22name%22%3A%22Mimo%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5Emimo%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22preferredApkIndex%22%3A0%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Add to Obtainium" height="50"></a> |',
     );
   });
 });
@@ -227,11 +221,6 @@ describe('lineDiff', () => {
 });
 
 describe('CLI integration --check mode', () => {
-  /**
-   * Drive the CLI by spawning node and asserting exit code + stderr.
-   * This is the equivalent of `npm run check:readme` and is what the
-   * CI step will execute.
-   */
   const repoRoot = path.resolve(__dirname, '..', '..', '..');
   const cliPath = path.join(repoRoot, 'scripts', 'generate-readme-tables.js');
 
@@ -252,13 +241,14 @@ describe('CLI integration --check mode', () => {
       expect(readme).toContain('[Browse published releases](https://github.com/example-owner/renamed-builder/releases)');
       const payloads = Array.from(readme.matchAll(/obtainium:\/\/app\/([^"]+)/g), ([, payload]) => JSON.parse(decodeURIComponent(payload)));
       const config = require('../../../config.json');
-      expect(payloads.map(app => app.id)).toEqual(Object.keys(config.patch_repos));
+      expect(payloads.map((app) => toConfigId(app.id))).toEqual(Object.keys(config.patch_repos));
       for (const app of payloads) {
+        const configId = toConfigId(app.id);
         expect(app.url).toBe('https://github.com/example-owner/renamed-builder/releases');
         expect(app.author).toBe('example-owner');
-        expect(JSON.parse(app.additionalSettings).filterReleaseTitlesByRegEx).toBe(`^${config.patch_repos[app.id].name}`);
+        expect(JSON.parse(app.additionalSettings).filterReleaseTitlesByRegEx).toBe(`^${config.patch_repos[configId].name}`);
       }
-      expect(run('nxn94/AutoMorpheBuilder', '--check')).toContain('up to date');
+      expect(run('MHK2005/AutoMorpheBuilder', '--check')).toContain('up to date');
       run('');
       expect(fs.readFileSync(path.join(root, 'README.md'), 'utf8')).toBe(readme);
     } finally {
@@ -282,7 +272,6 @@ describe('CLI integration --check mode', () => {
   });
 
   test('non-check mode regenerates the README byte-identically (idempotent)', () => {
-    // Save original, run, diff, restore.
     const readmePath = path.join(repoRoot, 'README.md');
     const original = fs.readFileSync(readmePath, 'utf8');
     try {
