@@ -43,7 +43,7 @@ jobs:
               additional = json.dumps({
                   "includePrereleases": False,
                   "fallbackToOlderReleases": True,
-                  "filterReleaseTitlesByRegEx": f"^{slug}-",
+                  "filterReleaseTitlesByRegEx": f"^{slug}",
                   "invertReleaseTitlesFilter": False,
                   "filterReleaseNotesByRegEx": "",
                   "invertReleaseNotesFilter": False,
