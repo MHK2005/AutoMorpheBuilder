@@ -129,22 +129,34 @@ function buildObtainiumBulkUrl(config, repository = REPO) {
 }
 
 function buildObtainiumBulkBlock(config, repository = REPO) {
-  const bulkUrl = buildObtainiumBulkUrl(config, repository);
+  const patchRepos = config.patch_repos || {};
+  const apps = Object.keys(patchRepos).map((id) =>
+    obtainiumAppObject(id, patchRepos[id], repository, {
+      includeReleasesPath: false,
+      includePreferredApkIndex: false,
+      apkFilterRegEx: '\\.apk$',
+    }),
+  );
+  
+  // Direct obtainium://apps/ scheme avoids redirector truncation on 10-app payloads.
+  const directBulkUrl = `obtainium://apps/${encodeURIComponent(JSON.stringify(apps))}`;
   const jsonUrl = `https://raw.githubusercontent.com/${repository}/main/obtainium_config.json`;
+
   return [
-    `<a href="${bulkUrl}"><img src="${OBTAINIUM_BADGE_IMG}" alt="Add to Obtainium" height="100"></a>`,
+    `<a href="${directBulkUrl}"><img src="${OBTAINIUM_BADGE_IMG}" alt="Add to Obtainium" height="100"></a>`,
     '',
     '<details>',
     '<summary>If the button does not work (Manual Import)</summary><br>',
     '',
     '<ol>',
-    `<li>Download the <a href="${jsonUrl}">JSON configuration file</a>.</li>`,
+    `<li>Open the <a href="${jsonUrl}">raw obtainium_config.json file</a>, then save/download it from your browser menu (<strong>⋮ → Download</strong> or <strong>Save page</strong>).</li>`,
     '<li>Open Obtainium, then go to Settings → <strong>Import/Export</strong>.</li>',
-    '<li>Tap <strong>Obtainium Import</strong> and select the downloaded JSON file.</li>',
+    '<li>Tap <strong>Obtainium Import</strong> and select the saved JSON file.</li>',
     '</ol>',
     '</details>',
   ].join('\n');
 }
+
 
 /* ------------------------------------------------------------------ */
 /* Marker-based splice into README.md                                  */
