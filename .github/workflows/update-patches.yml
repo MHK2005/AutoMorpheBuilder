@@ -52,6 +52,9 @@ jobs:
       - name: Regenerate README links for this repository
         run: node scripts/generate-readme-tables.js
 
+      - name: Regenerate Obtainium import file
+        run: node scripts/generate-obtainium-import.js obtainium-config.json
+
       - name: Commit if changed
         run: |
           set -euo pipefail

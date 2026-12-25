@@ -1,0 +1,145 @@
+{
+  "apps": [
+    {
+      "id": "app.morphe.android.youtube",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "app.morphe.android.youtube",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "YouTube",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^youtube[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "app.morphe.android.youtube.music",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "app.morphe.android.youtube.music",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "YouTube Music",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^ytmusic[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "com.reddit.frontpage",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "com.reddit.frontpage",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "Reddit",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^reddit[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "com.instagram.android",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "com.instagram.android",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "Instagram",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^instagram[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "com.twitter.android",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "com.twitter.android",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "X",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^x[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "com.zhiliaoapp.musically",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "com.zhiliaoapp.musically",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "TikTok",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^tiktok[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "com.lemon.lvoverseas",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "com.lemon.lvoverseas",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "CapCut",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^capcut[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "dk.tacit.android.foldersync.lite",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "dk.tacit.android.foldersync.lite",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "FolderSync",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^foldersync[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "com.Relmtech.Remote",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "com.Relmtech.Remote",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "Unified Remote",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^unified-remote[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    },
+    {
+      "id": "pl.solidexplorer2",
+      "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+      "author": "MHK2005",
+      "app": {
+        "id": "pl.solidexplorer2",
+        "url": "https://github.com/MHK2005/AutoMorpheBuilder/releases",
+        "author": "MHK2005",
+        "name": "Solid Explorer",
+        "preferredApkIndex": 0,
+        "additionalSettings": "{\"includePrereleases\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^solid-explorer[ -]v[0-9]\",\"filterReleaseNotesByRegEx\":\"\",\"verifyLatestTag\":false,\"sortMethodChoice\":\"date\",\"useLatestAssetDateAsReleaseDate\":false,\"releaseTitleAsVersion\":false,\"trackOnly\":false,\"versionExtractionRegEx\":\"\",\"matchGroupToUse\":\"\",\"versionDetection\":true,\"releaseDateAsVersion\":false,\"useVersionCodeAsOSVersion\":false,\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"appName\":\"\",\"appAuthor\":\"\",\"shizukuPretendToBeGooglePlay\":false,\"allowInsecure\":false,\"exemptFromBackgroundUpdates\":false,\"skipUpdateNotifications\":false,\"about\":\"\",\"refreshBeforeDownload\":false,\"includeZips\":false,\"zippedApkFilterRegEx\":\"\"}"
+      },
+      "overrides": []
+    }
+  ],
+  "categories": []
+}
