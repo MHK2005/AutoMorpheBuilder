@@ -15,23 +15,113 @@ function extractAppsFromConfig(config, repository) {
 
   for (const match of markdown.matchAll(/obtainium:\/\/app\/([^)"\s]+)/g)) {
     const decoded = decodeURIComponent(match[1]);
-    const parsed = JSON.parse(decoded);
-    apps.push({
-      id: parsed.id,
-      url: parsed.url,
-      author: parsed.author,
-      app: parsed,
-      overrides: [],
-    });
+    apps.push(JSON.parse(decoded));
   }
 
   return apps;
 }
 
-function buildObtainiumExport(config, repository) {
+function buildObtainiumExport(config, repository, categories = {}) {
+  const rawApps = extractAppsFromConfig(config, repository);
+  return toObtainiumExport(rawApps, categories);
+}
+
+function toObtainiumExport(entries, categories = {}) {
+  const now = new Date().toISOString();
   return {
-    apps: extractAppsFromConfig(config, repository),
-    categories: [],
+    schemaVersion: 2,
+    exportedAt: now,
+    appVersion: "1.7.6",
+    apps: entries.map((entry) => {
+      const src = entry.app ?? entry;
+      const parsedSettings =
+        typeof src.additionalSettings === "string"
+          ? JSON.parse(src.additionalSettings)
+          : (src.additionalSettings ?? {});
+
+      const additionalSettings = JSON.stringify({
+        includePrereleases: false,
+        includeDrafts: false,
+        fallbackToOlderReleases: true,
+        filterReleaseTitlesByRegEx: "",
+        invertReleaseTitlesFilter: false,
+        filterReleaseNotesByRegEx: "",
+        invertReleaseNotesFilter: false,
+        verifyLatestTag: false,
+        sortMethodChoice: "date",
+        useLatestAssetDateAsReleaseDate: false,
+        versionSource: "source",
+        versionExtractionRegEx: "",
+        matchGroupToUse: "",
+        apkFilterRegEx: "",
+        invertAPKFilter: false,
+        autoApkFilterByArch: true,
+        includeZips: false,
+        zippedApkFilterRegEx: "",
+        includeTarballs: false,
+        tarballedApkFilterRegEx: "",
+        minimumUpdateAgeDays: "",
+        exemptFromBackgroundUpdates: false,
+        skipUpdateNotifications: false,
+        refreshBeforeDownload: false,
+        detectionDateAsReleaseDate: false,
+        trackOnly: false,
+        appName: "",
+        appAuthor: "",
+        installerMode: "",
+        shizukuPretendToBeGooglePlay: false,
+        allowInsecure: false,
+        allowedSigningCertHashes: "",
+        about: "",
+        updateHealthStaleRelease: "",
+        updateHealthStaleVersion: "",
+        updateHealthFailedChecks: "",
+        updateHealthArchived: "",
+        updateHealthFilteredReleases: "",
+        updateHealthMissingCertHash: "",
+        updateHealthMultipleApks: "",
+        releaseDateAsVersion: false,
+        releaseTitleAsVersion: false,
+        installedVersionMatch: "name",
+        versionDetection: true,
+        useVersionCodeAsOSVersion: false,
+        ...parsedSettings,
+      });
+
+      return {
+        id: src.id,
+        url: src.url,
+        author: src.author ?? "MHK2005",
+        name: src.name,
+        installedVersion: null,
+        latestVersion: "",
+        apkUrls: "[]",
+        otherAssetUrls: "[]",
+        preferredApkIndex: src.preferredApkIndex ?? 0,
+        additionalSettings,
+        lastUpdateCheck: null,
+        pinned: false,
+        disabled: false,
+        categories: [],
+        releaseDate: null,
+        changeLog: "",
+        releaseUrl: "",
+        overrideSource: null,
+        allowIdChange: true,
+        pendingRepoRenameUrl: null,
+        apkSizeBytes: null,
+        latestVersionChangedAt: null,
+        consecutiveFailedChecks: 0,
+        isArchived: false,
+        newerReleasesFilteredOut: 0,
+        updateHealthEnabled: true,
+        updateHealthDismissedVersion: null,
+        skippedVersion: null,
+      };
+    }),
+    settings: {
+      categories: JSON.stringify(categories),
+    },
   };
 }
 
@@ -43,7 +133,7 @@ function main() {
 
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   const repository = process.env.GITHUB_REPOSITORY || REPO;
-  const payload = buildObtainiumExport(config, repository);
+  const payload = buildObtainiumExport(config, repository, config.categories || {});
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
@@ -54,4 +144,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { extractAppsFromConfig, buildObtainiumExport };
+module.exports = { extractAppsFromConfig, buildObtainiumExport, toObtainiumExport };
