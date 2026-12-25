@@ -19,8 +19,8 @@
     },
     "app.morphe.android.youtube.music": {
       "source_package": "com.google.android.apps.youtube.music",
-      "name": "ytmusic-morphe",
-      "display_name": "YouTube Music Morphe",
+      "name": "ytmusic",
+      "display_name": "YouTube Music",
       "repo": "MorpheApp/morphe-patches",
       "branch": "main",
       "apkmirror_path": "google-inc/youtube-music",
