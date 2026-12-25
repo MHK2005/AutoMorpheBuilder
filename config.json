@@ -2,20 +2,33 @@
   "preferred_arch": "arm64-v8a",
   "auto_update_urls": true,
   "telegram_changelog": "full",
+  "honor_patch_opt_ins": true,
   "patch_repos": {
-    "com.google.android.youtube": {
+    "app.morphe.android.youtube": {
+      "source_package": "com.google.android.youtube",
       "name": "youtube",
+      "display_name": "YouTube",
       "repo": "MorpheApp/morphe-patches",
       "branch": "main",
       "apkmirror_path": "google-inc/youtube",
-      "display_name": "YouTube"
+      "patch_options": {
+        "Clone app": {
+          "packageName": "app.morphe.android.youtube"
+        }
+      }
     },
-    "com.google.android.apps.youtube.music": {
-      "name": "ytmusic",
+    "app.morphe.android.youtube.music": {
+      "source_package": "com.google.android.apps.youtube.music",
+      "name": "ytmusic-morphe",
+      "display_name": "YouTube Music Morphe",
       "repo": "MorpheApp/morphe-patches",
       "branch": "main",
       "apkmirror_path": "google-inc/youtube-music",
-      "display_name": "YouTube Music"
+      "patch_options": {
+        "Clone app": {
+          "packageName": "app.morphe.android.youtube.music"
+        }
+      }
     },
     "com.reddit.frontpage": {
       "name": "reddit",
