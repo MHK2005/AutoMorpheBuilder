@@ -97,7 +97,17 @@ const TIMEOUTS = {
  */
 function getApkmirrorPath(packageId) {
   const config = loadConfig();
-  return config.patch_repos?.[process.env.APK_BUILD_ID || packageId]?.apkmirror_path || null;
+  const patchRepos = config.patch_repos || {};
+  const buildId = process.env.APK_BUILD_ID || packageId;
+  const directEntry = patchRepos[buildId];
+  if (directEntry?.apkmirror_path) {
+    return directEntry.apkmirror_path;
+  }
+
+  const sourceEntry = Object.values(patchRepos).find(
+    (entry) => entry.source_package === packageId,
+  );
+  return sourceEntry?.apkmirror_path || null;
 }
 
 // buildReleasePageUrl, apkmirrorReleaseTailCandidates, and

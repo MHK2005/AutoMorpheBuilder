@@ -252,11 +252,13 @@ describe('CLI integration --check mode', () => {
       expect(readme).toContain('[Browse published releases](https://github.com/example-owner/renamed-builder/releases)');
       const payloads = Array.from(readme.matchAll(/obtainium:\/\/app\/([^"]+)/g), ([, payload]) => JSON.parse(decodeURIComponent(payload)));
       const config = require('../../../config.json');
+      const exact = Object.values(config.patch_repos).some(app => app.source_package);
       expect(payloads.map(app => app.id)).toEqual(Object.keys(config.patch_repos));
       for (const app of payloads) {
         expect(app.url).toBe('https://github.com/example-owner/renamed-builder/releases');
         expect(app.author).toBe('example-owner');
-        expect(JSON.parse(app.additionalSettings).filterReleaseTitlesByRegEx).toBe(`^${config.patch_repos[app.id].name}`);
+        expect(JSON.parse(app.additionalSettings).filterReleaseTitlesByRegEx)
+          .toBe(buildAdditionalSettings(config.patch_repos[app.id].name, exact).filterReleaseTitlesByRegEx);
       }
       expect(run('nxn94/AutoMorpheBuilder', '--check')).toContain('up to date');
       run('');
