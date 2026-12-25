@@ -42,7 +42,7 @@ function main() {
   const outPath = path.isAbsolute(outArg) ? outArg : path.join(root, outArg);
 
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-  const repository = process.env.GITHUB_REPOSITORY || 'MHK2005/AutoMorpheBuilder' || REPO;
+  const repository = process.env.GITHUB_REPOSITORY || REPO;
   const payload = buildObtainiumExport(config, repository);
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
