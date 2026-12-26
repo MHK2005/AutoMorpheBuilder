@@ -4,10 +4,43 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { execFileSync } = require('node:child_process');
 const {
   buildObtainiumTable,
+  MARKER_OBTAINIUM_BEGIN,
   REPO,
 } = require('../.github/scripts/generate-readme-tables.js');
+
+function isValidRepoSlug(value) {
+  return typeof value === 'string'
+    && /^[a-z\d][a-z\d-]*\/[a-z\d_.-]+$/i.test(value)
+    && !/\/\.{1,2}$/.test(value);
+}
+
+function readRepoFromReadme(root) {
+  const readmePath = path.join(root, 'README.md');
+  if (!fs.existsSync(readmePath)) return null;
+  const readme = fs.readFileSync(readmePath, 'utf8');
+  const recorded = readme
+    .split(`${MARKER_OBTAINIUM_BEGIN}\n`)[1]
+    ?.match(/^\[Browse published releases\]\(https:\/\/github\.com\/([^\n)]+)\/releases\)/)?.[1];
+  return isValidRepoSlug(recorded) ? recorded : null;
+}
+
+function readRepoFromGitRemote(root) {
+  try {
+    const remoteUrl = execFileSync('git', ['remote', 'get-url', 'origin'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    const match = remoteUrl.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/i);
+    const slug = match ? match[1] : null;
+    return isValidRepoSlug(slug) ? slug : null;
+  } catch {
+    return null;
+  }
+}
 
 function extractAppsFromConfig(config, repository) {
   const markdown = buildObtainiumTable(config, repository);
@@ -132,7 +165,13 @@ function main() {
   const outPath = path.isAbsolute(outArg) ? outArg : path.join(root, outArg);
 
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-  const repository = process.env.GITHUB_REPOSITORY || REPO;
+  const readmeRepo = readRepoFromReadme(root);
+  const gitRepo = readRepoFromGitRemote(root);
+  const repository =
+    (isValidRepoSlug(process.env.GITHUB_REPOSITORY) && process.env.GITHUB_REPOSITORY)
+    || readmeRepo
+    || gitRepo
+    || REPO;
   const payload = buildObtainiumExport(config, repository, config.categories || {});
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
